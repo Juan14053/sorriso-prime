@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorriso Prime | Odontologia</title>
+<meta name="description" content="Sorriso Prime Odontologia — cuidado moderno para o seu sorriso. Agende sua consulta.">
+<style>
+:root{
+  --navy:#123b52; --blue:#1b6f8f; --mint:#dff5f2; --cream:#f7fbfa;
+  --text:#18313d; --muted:#647782; --white:#fff; --line:#dce9ed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:var(--white);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #edf3f5}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:20px}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:21px}
+nav{display:flex;gap:24px;color:#48616d;font-size:14px;font-weight:600}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:13px;padding:13px 20px;font-weight:750;cursor:pointer;transition:.2s}
+.nav-cta,.primary{background:var(--navy);color:#fff}
+.nav-cta:hover,.primary:hover{transform:translateY(-2px);background:#0c3043}
+.hero{background:linear-gradient(135deg,#f2fbfa 0%,#fff 55%,#edf7fa 100%);padding:82px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px}
+.eyebrow{display:inline-flex;padding:8px 12px;border-radius:99px;background:#e3f4f2;color:#246879;font-size:12px;font-weight:800;letter-spacing:.4px;margin-bottom:18px}
+h1{font-size:clamp(40px,5.2vw,66px);line-height:1.02;letter-spacing:-2px;color:var(--navy);margin-bottom:20px}
+.hero p{font-size:18px;color:var(--muted);max-width:590px;margin-bottom:28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.hero-card{min-height:410px;border-radius:28px;background:linear-gradient(145deg,#bfe8e4,#eaf7f8);padding:26px;position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(18,59,82,.12)}
+.hero-card:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.55);right:-70px;top:-60px}
+.hero-card-inner{height:100%;min-height:358px;background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:28px;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.tooth{font-size:100px;line-height:1;position:absolute;right:25px;top:28px;filter:drop-shadow(0 12px 14px rgba(18,59,82,.12))}
+.badge{display:inline-block;width:max-content;background:var(--navy);color:#fff;padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700}
+.hero-card h3{font-size:27px;color:var(--navy);margin:12px 0 6px}
+section{padding:82px 0}
+.section-head{text-align:center;max-width:700px;margin:0 auto 42px}
+.section-head span{color:var(--blue);font-size:12px;font-weight:850;letter-spacing:1px;text-transform:uppercase}
+.section-head h2{font-size:38px;line-height:1.1;color:var(--navy);margin:10px 0 12px}
+.section-head p{color:var(--muted)}
+.services{background:var(--cream)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 8px 25px rgba(18,59,82,.04)}
+.icon{width:48px;height:48px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:23px;margin-bottom:18px}
+.card h3{color:var(--navy);margin-bottom:7px}
+.card p{color:var(--muted);font-size:14px}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.about-box{background:var(--navy);border-radius:26px;color:#fff;padding:35px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.about-box .big{font-size:64px;font-weight:850;line-height:1}
+.about-box p{color:#c8dbe3;margin-top:10px}
+.about-copy h2{font-size:40px;color:var(--navy);line-height:1.1;margin:10px 0 18px}
+.about-copy p{color:var(--muted);margin-bottom:15px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.check{font-size:14px;font-weight:700}.check:before{content:"✓";color:#1c8d7b;margin-right:8px}
+.booking{background:linear-gradient(135deg,#123b52,#1e657d);color:#fff}
+.booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:start}
+.booking h2{font-size:42px;line-height:1.08;margin:10px 0 15px}
+.booking p{color:#cfe0e7}
+.form{background:#fff;color:var(--text);border-radius:24px;padding:25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:12px;font-weight:800;color:#46616c;margin-bottom:6px}
+input,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:13px;background:#fbfdfd;font:inherit;color:var(--text);outline:none}
+input:focus,select:focus{border-color:#77b5c5;box-shadow:0 0 0 3px rgba(119,181,197,.15)}
+.form .full{grid-column:1/-1}
+.form button{width:100%;margin-top:14px}
+.note{font-size:11px;color:#748891;margin-top:10px;text-align:center}
+.testimonials{background:#fff}
+.quote{font-size:15px;color:#4e6670;margin-bottom:16px}
+.person{font-weight:800;color:var(--navy);font-size:14px}
+.stars{color:#d69a24;letter-spacing:2px;margin-bottom:10px}
+.contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.contact-item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px}
+.contact-item strong{display:block;color:var(--navy);margin-bottom:5px}.contact-item span{color:var(--muted);font-size:14px}
+footer{background:#0c2c3c;color:#c9d9df;padding:35px 0}
+.footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+.whatsapp{position:fixed;right:22px;bottom:22px;z-index:30;background:#25d366;color:#fff;padding:15px 18px;border-radius:999px;font-weight:850;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+@media(max-width:850px){
+ nav{display:none}.hero{padding-top:55px}.hero-grid,.about-grid,.booking-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.hero-card{min-height:320px}.hero-card-inner{min-height:268px}.form-grid{grid-template-columns:1fr}.form .full{grid-column:auto}.booking h2{font-size:36px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#"><span class="logo-mark">🦷</span>Sorriso Prime</a>
+    <nav>
+      <a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="nav-cta" href="#agendar">Agendar consulta</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">ODONTOLOGIA MODERNA • ATENDIMENTO HUMANIZADO</span>
+      <h1>Seu sorriso merece cuidado de primeira.</h1>
+      <p>Tratamentos odontológicos com tecnologia, conforto e um atendimento pensado para você.</p>
+      <div class="actions">
+        <a class="btn primary" href="#agendar">📅 Marcar horário</a>
+        <a class="btn secondary" id="heroWhatsapp" href="#" target="_blank">💬 Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-inner">
+        <div class="tooth">🦷</div>
+        <span class="badge">Cuidado que transforma</span>
+        <h3>Mais confiança para sorrir.</h3>
+        <p>Clínica completa para prevenção, estética e saúde bucal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" class="services">
+  <div class="container">
+    <div class="section-head"><span>O que fazemos</span><h2>Cuidados para todas as fases do seu sorriso</h2><p>Conheça alguns dos nossos principais serviços.</p></div>
+    <div class="cards">
+      <div class="card"><div class="icon">✨</div><h3>Clareamento</h3><p>Opções de clareamento com avaliação profissional e planejamento individual.</p></div>
+      <div class="card"><div class="icon">😁</div><h3>Ortodontia</h3><p>Acompanhamento para alinhar o sorriso e melhorar a saúde bucal.</p></div>
+      <div class="card"><div class="icon">🪥</div><h3>Limpeza dental</h3><p>Prevenção e cuidado para manter dentes e gengivas saudáveis.</p></div>
+      <div class="card"><div class="icon">🦷</div><h3>Implantes</h3><p>Planejamento odontológico para recuperação funcional e estética.</p></div>
+      <div class="card"><div class="icon">💎</div><h3>Estética dental</h3><p>Procedimentos planejados para valorizar seu sorriso de forma natural.</p></div>
+      <div class="card"><div class="icon">❤️</div><h3>Prevenção</h3><p>Acompanhamento periódico para cuidar da saúde bucal antes que problemas apareçam.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="container about-grid">
+    <div class="about-box"><div class="big">10+</div><p>anos de dedicação ao cuidado odontológico.</p></div>
+    <div class="about-copy">
+      <span style="color:var(--blue);font-size:12px;font-weight:850;letter-spacing:1px">SOBRE A CLÍNICA</span>
+      <h2>Odontologia com carinho, precisão e tecnologia.</h2>
+      <p>Na Sorriso Prime, cada paciente é recebido com atenção e um plano de cuidado feito para suas necessidades.</p>
+      <p>Nosso objetivo é unir experiência e tecnologia para oferecer uma experiência tranquila do primeiro atendimento ao acompanhamento.</p>
+      <div class="checks"><div class="check">Equipe especializada</div><div class="check">Ambiente confortável</div><div class="check">Atendimento humanizado</div><div class="check">Horários flexíveis</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="agendar" class="booking">
+  <div class="container booking-grid">
+    <div>
+      <span style="color:#9de0d7;font-size:12px;font-weight:850;letter-spacing:1px">AGENDAMENTO</span>
+      <h2>Escolha o melhor dia e horário para você.</h2>
+      <p>Preencha seus dados e clique em “Enviar pelo WhatsApp”. A solicitação será enviada para a clínica para confirmação.</p>
+      <div style="margin-top:25px;font-size:14px"><strong>Atendimento</strong><br>Segunda a sexta • 08h às 18h<br>Sábado • 08h às 12h</div>
+    </div>
+    <div class="form">
+      <div class="form-grid">
+        <div><label>Nome</label><input id="nome" placeholder="Seu nome"></div>
+        <div><label>Telefone</label><input id="telefone" placeholder="(00) 00000-0000"></div>
+        <div><label>Serviço</label><select id="servico"><option>Consulta / avaliação</option><option>Limpeza dental</option><option>Clareamento</option><option>Ortodontia</option><option>Implante</option><option>Estética dental</option></select></div>
+        <div><label>Data desejada</label><input id="data" type="date"></div>
+        <div class="full"><label>Horário desejado</label><select id="horario"><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></div>
+      </div>
+      <button class="btn primary" onclick="agendar()">Enviar solicitação pelo WhatsApp</button>
+      <div class="note">O horário só fica confirmado após a resposta da clínica.</div>
+    </div>
+  </div>
+</section>
+
+<section id="avaliacoes" class="testimonials">
+  <div class="container">
+    <div class="section-head"><span>Quem já veio</span><h2>Experiências que fazem a diferença</h2></div>
+    <div class="cards">
+      <div class="card"><div class="stars">★★★★★</div><p class="quote">“Atendimento muito cuidadoso e ambiente excelente. Me senti muito à vontade.”</p><div class="person">Mariana S.</div></div>
+      <div class="card"><div class="stars">★★★★★</div><p class="quote">“Equipe atenciosa e explicou tudo com muita clareza. Recomendo.”</p><div class="person">Carlos R.</div></div>
+      <div class="card"><div class="stars">★★★★★</div><p class="quote">“Gostei muito da experiência. Desde a recepção até o atendimento, tudo muito organizado.”</p><div class="person">Juliana M.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <div class="container">
+    <div class="section-head"><span>Fale conosco</span><h2>Estamos prontos para receber você</h2></div>
+    <div class="contact-grid">
+      <div class="contact-item"><strong>📱 WhatsApp</strong><span id="phoneText">(11) 99999-9999</span></div>
+      <div class="contact-item"><strong>📍 Endereço</strong><span>Av. Principal, 1000 — Centro</span></div>
+      <div class="contact-item"><strong>🕐 Horários</strong><span>Seg–Sex: 08h–18h • Sáb: 08h–12h</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="container footer"><div>© 2026 Sorriso Prime Odontologia</div><div>Saúde, confiança e um sorriso para chamar de seu.</div></div></footer>
+<a class="whatsapp" id="floatingWhatsapp" href="#" target="_blank">💬 WhatsApp</a>
+
+<script>
+/* TROQUE APENAS O NÚMERO ABAIXO pelo WhatsApp da clínica, com DDI + DDD.
+   Exemplo Brasil: 5511999999999 */
+const WHATSAPP = "5511999999999";
+
+function wa(text){
+  return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
+}
+document.getElementById("heroWhatsapp").href = wa("Olá! Gostaria de saber mais sobre os tratamentos da Sorriso Prime.");
+document.getElementById("floatingWhatsapp").href = wa("Olá! Gostaria de agendar uma consulta na Sorriso Prime.");
+
+function agendar(){
+  const nome=document.getElementById("nome").value.trim();
+  const telefone=document.getElementById("telefone").value.trim();
+  const servico=document.getElementById("servico").value;
+  const data=document.getElementById("data").value;
+  const horario=document.getElementById("horario").value;
+  if(!nome || !telefone || !data){ alert("Preencha nome, telefone e data."); return; }
+  const dataBR = new Date(data + "T00:00:00").toLocaleDateString("pt-BR");
+  const msg = `Olá! Gostaria de solicitar um agendamento na Sorriso Prime.%0A%0A*Nome:* ${nome}%0A*Telefone:* ${telefone}%0A*Serviço:* ${servico}%0A*Data:* ${dataBR}%0A*Horário:* ${horario}%0A%0APoderiam confirmar a disponibilidade?`;
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+}
+</script>
+</body>
+</html>
